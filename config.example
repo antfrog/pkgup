@@ -18,6 +18,14 @@ BREW_CASK_GREEDY=false
 # Exclude casks from updates entirely (formulae/npm still run)
 SKIP_CASK=false
 
+# Path to dump a Brewfile after updates (brew bundle dump --force --file=...).
+# Leave unset or empty to disable.
+# BREW_BUNDLE_FILE="$HOME/Brewfile"
+
+# Extra arguments passed to `brew bundle dump` when BREW_BUNDLE_FILE is set
+# (space-separated, e.g. "--no-describe --no-vscode")
+# BREW_BUNDLE_ARGS="--no-describe"
+
 # Seconds to allow `npm outdated -g` before giving up (an unreachable private
 # registry can hang it). Needs coreutils `timeout`/`gtimeout`; ignored if absent.
 NPM_OUTDATED_TIMEOUT=20

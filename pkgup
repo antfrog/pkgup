@@ -147,6 +147,21 @@ handle_masked() {  # handle_masked <mode> <mgr> <name> <cur> <latest>
   fi
 }
 
+dump_brew_bundle() {
+  local file=${BREW_BUNDLE_FILE:-}
+  [[ -z $file ]] && return 0
+  [[ $file == "~" ]] && file=$HOME
+  [[ $file == "~/"* ]] && file="$HOME/${file#\~/}"
+  local args=${BREW_BUNDLE_ARGS:-}
+  local -a extra=( ${=args} )
+  log "brew bundle dump → $file"
+  mkdir -p "${file:h}" 2>/dev/null || true
+  if ! brew bundle dump --force --file="$file" "${extra[@]}" >>"$LOG_FILE" 2>&1; then
+    R_failed+=("brew bundle dump ($file)")
+    log "FAILED: brew bundle dump ($file)"
+  fi
+}
+
 # ── Outdated collection ─────────────────────────────────────────────────────
 update_brew_formulae() {
   local mode=$1
@@ -363,6 +378,14 @@ cmd_update() {
     log "npm not found, skipping"
   fi
 
+  if [[ -n ${BREW_BUNDLE_FILE:-} ]]; then
+    if command -v brew >/dev/null 2>&1; then
+      dump_brew_bundle
+    else
+      log "BREW_BUNDLE_FILE set, but brew not found; skipping"
+    fi
+  fi
+
   local report; report=$(build_report "$mode")
   print -r -- "$report" | tee -a "$LOG_FILE"
   send_slack "$report"
@@ -534,7 +557,7 @@ NOTES:
   • The schedule weekday/time comes from SCHEDULE_WEEKDAY/HOUR/MINUTE in config
     (default Sunday 10:00).
 
-CONFIG: ~/.config/pkgup/config   (SLACK_WEBHOOK_URL, NPM_UPDATE_TARGET, BREW_CLEANUP, ...)
+CONFIG: ~/.config/pkgup/config   (SLACK_WEBHOOK_URL, NPM_UPDATE_TARGET, BREW_CLEANUP, BREW_BUNDLE_FILE, ...)
 MASKS:  ~/.config/pkgup/masks
 LOGS:   ~/.config/pkgup/logs/
 EOF

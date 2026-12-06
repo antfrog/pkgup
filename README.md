@@ -84,6 +84,8 @@ The mask list is stored in `~/.config/pkgup/masks`, one `manager:name` per line.
 | `BREW_CLEANUP` | `false` | Run `brew cleanup` after upgrading |
 | `BREW_CASK_GREEDY` | `false` | Also check casks that auto-update (`brew outdated --greedy`) |
 | `SKIP_CASK` | `false` | Exclude casks from updates entirely; formulae and npm still run |
+| `BREW_BUNDLE_FILE` | (none) | Path to write a `Brewfile` after updates via `brew bundle dump --force --file=<path>`. Disabled when unset/empty |
+| `BREW_BUNDLE_ARGS` | (none) | Extra space-separated flags passed to `brew bundle dump` (e.g. `"--no-describe"`) |
 | `NPM_OUTDATED_TIMEOUT` | `20` | Seconds to allow `npm outdated -g` before skipping npm (guards against an unreachable private registry hanging the run). Requires coreutils `timeout`/`gtimeout` |
 | `LOG_RETENTION_DAYS` | `30` | Delete `pkgup-*.log` files older than this many days on every update run |
 | `EXTRA_PATH` | (none) | Extra PATH entries for scheduled runs (e.g. nvm node path) |
